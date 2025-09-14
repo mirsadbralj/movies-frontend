@@ -1,0 +1,23 @@
+:host {
+    display: block;
+    height: 100%;
+}
+
+.login-container {
+    display: grid;
+    height: 200px;
+    justify-content: center;
+    align-items: center;
+    padding: 150px 0px 0px 0px;
+    gap: 30px;
+}
+
+@media(max-width: 760px) {
+    .login-container {
+        form {
+            input {
+                width: 300px;
+            }
+        }
+    }
+}

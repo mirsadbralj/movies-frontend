@@ -1,1 +1,80 @@
 /* You can add global styles to this file, and also import other style files */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+app-root {
+  display: block;
+  height: 100%;
+}
+
+button {
+    height: 30px;
+    width: 100px;
+    background-color: white;
+    color: black;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+h3,
+h2,
+h1 {
+    margin: 0px;
+}
+
+form {
+    display: grid;
+    gap: 20px;
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+
+        .custom-file-upload {
+            display: inline-block;
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: gold;
+            color: black;
+            border-radius: 5px;
+            text-align: center;
+
+            &:hover {
+                background-color: gold;
+            }
+
+            img {
+                display: block;
+                margin-top: 10px;
+                max-width: 100px;
+                border-radius: 5px;
+            }
+        }
+
+        #fileInput {
+            display: none; // potpuno sakrije input
+        }
+
+        select,
+        input {
+            height: 30px;
+            border-radius: 6px;
+            padding: 0px 0px 0px 10px;
+        }
+    }
+}
+
+@media(max-width: 600px){
+    h1{
+        font-size: 18px;
+    }
+    p{
+        font-size: 14px;
+    }
+    label{
+        font-size: 14px;
+    }
+}

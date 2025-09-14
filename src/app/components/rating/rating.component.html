@@ -1,0 +1,11 @@
+<div class="rating">
+    <p>RATE THIS</p>
+    <h2>{{movie?.title}}</h2>
+    <div class="stars">
+      <svg *ngFor="let star of stars" class="star" [ngClass]="{'filled': star <= (hoveredStar || selectedRating)}"
+        viewBox="0 0 24 24" (mouseenter)="hoverStar(star)" (mouseleave)="hoverStar(0)" (click)="rateMovie(star)">
+        <path d="M12 2 L15 9 H22 L17 14 L19 21 L12 17 L5 21 L7 14 L2 9 H9 Z" />
+      </svg>
+    </div>
+    <button class="btn-rate" (click)="submitRating()">Rate</button>
+</div>

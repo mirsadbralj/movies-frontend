@@ -1,0 +1,166 @@
+.container {
+    display: grid;
+    grid-template-columns: auto;
+    margin: 0px 20%;
+    padding: 20px 0px 0px 0px;
+    gap: 30px;
+
+    .header-actions {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+
+        .tabs {
+            display: flex;
+            flex-direction: row;
+            gap: 2px;
+
+            .tab-item {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background-color: #e7d800;
+                width: auto;
+                height: 30px;
+                border-radius: 4px;
+                padding: 0px 10px;
+                cursor: pointer;
+            }
+
+            :active {
+                transform: scale(0.98);
+            }
+
+            .tab-separator {
+                width: 2px;
+                height: 30px;
+                background-color: #ccc;
+                margin: 0 5px;
+            }
+        }
+    }
+
+    .tab-content {
+        .tab {
+            display: grid;
+            grid-template-columns: auto;
+            gap: 20px;
+
+            .movies {
+                display: grid;
+                grid-template-columns: 80px auto;
+                gap: 10px;
+
+                & img {
+                    width: 80px;
+                    height: 110px;
+                    object-fit: cover;
+                    display: block;
+                    border-radius: 8px;
+                }
+
+                .info {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 10px;
+                    justify-content: center;
+
+                    .rating {
+                        display: flex;
+                        flex-direction: row;
+                        justify-content: flex-start;
+                        align-items: center;
+                        gap: 20px;
+
+                        .avg-star-icon {
+                            width: 12px;
+                            height: 10px;
+                            fill: white;
+                            stroke: white;
+                            background-color: gold;
+                            stroke-width: 2;
+                            border-radius: 3px;
+                            margin-right: 4px;
+                            padding: 3px;
+                        }
+
+                        .rating-info {
+                            display: flex;
+                            flex-direction: row;
+                            align-items: center;
+                            gap: 5px;
+                        }
+
+                        .rate {
+                            display: flex;
+                            flex-direction: row;
+                            align-items: center;
+                            cursor: pointer;
+                            padding: 5px 10px;
+                            color: rgb(21, 21, 136);
+
+                            .star-icon {
+                                width: 16px;
+                                height: 16px;
+                                fill: none;
+                                stroke: rgb(21, 21, 136);
+                                stroke-width: 2;
+                                border-radius: 50%;
+                                margin-right: 4px;
+                            }
+
+                            &:hover {
+                                background-color: rgb(230, 230, 230);
+                                border-radius: 6px;
+
+                                .star-icon {
+                                    stroke: black;
+                                }
+
+                                color: black;
+                            }
+                        }
+                    }
+
+                    h3,
+                    p {
+                        margin: 0;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.checkbox-overlay {
+    max-height: 150px;
+    overflow-y: auto;
+    border: 1px solid #f0f0f0;
+    border-radius: 6px;
+    padding: 5px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.checkbox-overlay div {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+@media(max-width: 768px) {
+    .container {
+        margin: 0px 3%;
+
+        .header-actions {
+            .tabs {
+                font-size: 12px;
+            }
+            button{
+                font-size: 12px;
+            }
+        }
+    }
+}

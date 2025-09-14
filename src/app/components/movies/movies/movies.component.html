@@ -1,0 +1,164 @@
+<div class="container">
+  <form [formGroup]="filtersForm">
+    <div class="form-group">
+      <input type="text" placeholder="Search" formControlName="search">
+    </div>
+  </form>
+  <div class="header-actions">
+    <div class="tabs">
+      <div class="tab-item" (click)="setTab('movie')" [class.active]="activeTab==='movie'">Top 10 Movies</div>
+      <span class="tab-separator"></span>
+      <div class="tab-item" (click)="setTab('tvshow')" [class.active]="activeTab==='tvshow'">Top 10 TV shows</div>
+    </div>
+
+    <button (click)="showCreateMovieModal()">Add movie</button>
+  </div>
+
+  <div class="tab-content">
+    @if(activeTab==='movie'){
+    <div class="tab">
+      @for (movie of movies; track $index){
+      <div class="movies">
+        @if(movie.coverImage){
+        <img [src]="'data:image/jpeg;base64,' + movie.coverImage" alt="{{ movie.title }}" />
+        }
+        @else{
+        <img src="../../assets/images/no-image.jpg" alt="{{ movie.title }}">
+        }
+        <div class="info">
+          <h3>{{movie.title}}</h3>
+          <p>{{movie.description}}</p>
+          <div class="rating">
+            <p class="rating-info">
+              <svg class="avg-star-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2 L15 9 H22 L17 14 L19 21 L12 17 L5 21 L7 14 L2 9 H9 Z" />
+              </svg>
+              {{ movie.averageRating | number:'1.1-1'}}
+            </p>
+            <div class="rate" (click)="openModal(movie)">
+              <svg class="star-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2 L15 9 H22 L17 14 L19 21 L12 17 L5 21 L7 14 L2 9 H9 Z" />
+              </svg>
+              <label>Rate</label>
+            </div>
+            @if(movie.actorNames && movie.actorNames.length>0){
+            <div class="cast">
+              (@for(actor of movie.actorNames; track $index){
+              <label>{{ actor }}@if (!$last) {, } </label>
+              })
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+      }
+      @if (canViewMoreMovies()) { <button (click)="viewMore()">View More</button> }
+    </div>
+    }
+
+    @if(activeTab==='tvshow'){
+    <div class="tab">
+      @for (show of tvshows; track $index){
+      <div class="movies">
+        @if(show.coverImage){
+        <img [src]="'data:image/jpeg;base64,' + show.coverImage" alt="{{ show.title }}" />
+        }
+        @else{
+        <img src="../../assets/images/no-image.jpg" alt="{{ show.title }}">
+        }
+        <div class="info">
+          <h3>{{show.title}}</h3>
+          <p>{{show.description}}</p>
+
+          <div class="rating">
+            <p class="rating-info">
+              <svg class="avg-star-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2 L15 9 H22 L17 14 L19 21 L12 17 L5 21 L7 14 L2 9 H9 Z" />
+              </svg>
+              {{ show.averageRating | number:'1.1-1' }}
+            </p>
+            <div class="rate" (click)="openModal(show)">
+              <svg class="star-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2 L15 9 H22 L17 14 L19 21 L12 17 L5 21 L7 14 L2 9 H9 Z" />
+              </svg>
+              <label>Rate</label>
+            </div>
+            @if(show.actorNames && show.actorNames.length>0){
+            <div class="cast">
+              (@for(actor of show.actorNames; track $index){
+              <label>{{ actor }}@if (!$last) {, } </label>
+              })
+            </div>
+            }
+          </div>
+        </div>
+      </div>
+      }
+      @if (canViewMoreTvShows()) { <button (click)="viewMore()">View More</button> }
+    </div>
+    }
+  </div>
+</div>
+
+
+@if(showModalAppRating) {
+<app-modal (close)="closeModal()">
+  <app-rating [movie]="selectedMovie" (rated)="onRated($event)">
+  </app-rating>
+</app-modal>
+}
+
+@if(showModalMovieCreate){
+<app-modal (close)="closeModal()">
+  <form [formGroup]="addMovieForm">
+    <div class="form-group">
+      <label>Title:</label>
+      <input type="text" placeholder="Title" formControlName="title">
+    </div>
+
+    <div class="form-group">
+      <label>Description:</label>
+      <input type="text" placeholder="Description" formControlName="description">
+    </div>
+
+    <div class="form-group">
+      <label for="category">Category</label>
+      <select id="category" formControlName="category" class="form-control">
+        <option value="movie">Movie</option>
+        <option value="tvShow">TV Show</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <input type="date" placeholder="Search" formControlName="createdAt">
+    </div>
+
+    <div class="form-group">
+      <label for="fileInput" class="custom-file-upload">
+        Upload Image
+      </label>
+      <input type="file" id="fileInput" (change)="onFileSelected($event)" accept="image/*" formControlName="image" />
+      @if(selectedFile){
+      <div class="file-name">{{ selectedFile.name }}</div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label>Select Cast (at least 2)</label>
+
+      <div class="checkbox-overlay">
+        <div *ngFor="let actor of actors">
+          <input type="checkbox" [id]="'actor-' + actor.id" [checked]="castFormArray.value.includes(actor.name)"
+            (change)="onCheckboxChange($event, actor.id)" />
+          <label [for]="'actor-' + actor.id">{{ actor.name }}</label>
+        </div>
+      </div>
+
+      <div *ngIf="castFormArray.value.length < 2" class="error">
+        Please select at least 2 actors.
+      </div>
+    </div>
+    <button (click)="insertMovie()" [disabled]="addMovieForm.invalid">Submit</button>
+  </form>
+</app-modal>
+}
